@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniFi Fabric MCP Server — Talk to your UniFi network</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+
+  <meta name="description" content="Open-source UniFi MCP Server with 800+ tools. Connect Claude, Cursor, ChatGPT, and Codex via Ubiquiti’s cloud Fabric API with zero open ports.">
+  <meta name="keywords" content="UniFi MCP Server, UniFi Fabric MCP Server, UniFi Protect MCP, UniFi Network MCP, Claude Code UniFi, Claude Desktop UniFi, Cursor UniFi MCP, ChatGPT UniFi, Codex UniFi, Ubiquiti Fabric API, MSP">
+
+  <link rel="canonical" href="https://unififabricmcp.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UniFi Fabric MCP Server">
+  <meta property="og:url" content="https://unififabricmcp.com/">
+  <meta property="og:title" content="UniFi Fabric MCP Server — Talk to your UniFi network">
+  <meta property="og:description" content="800+ UniFi tools. 5-tool discovery (~7 KB). Zero open ports via Ubiquiti’s cloud Fabric API. Open source by SWK Studios.">
+  <meta property="og:image" content="https://unififabricmcp.com/assets/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="UniFi Fabric MCP Server — 800+ tools, 5-tool discovery, Cloud Fabric API, MSP ready">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UniFi Fabric MCP Server — Talk to your UniFi network">
+  <meta name="twitter:description" content="800+ UniFi tools for Claude, Cursor, ChatGPT, and Codex. Zero open ports. Open source by SWK Studios.">
+  <meta name="twitter:image" content="https://unififabricmcp.com/assets/images/og-preview.png">
+  <meta name="twitter:image:alt" content="UniFi Fabric MCP Server connecting AI assistants to UniFi fleets via cloud Fabric API">
+
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="assets/fonts/manrope-regular-849290ef12a2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-semibold-f7ac6258da20.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://unififabricmcp.com/#software",
+        "name": "UniFi Fabric MCP Server",
+        "alternateName": [
+          "UniFi MCP Server",
+          "unifi-fabric-mcp-server"
+        ],
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows, Docker",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://unififabricmcp.com/",
+        "downloadUrl": "https://pypi.org/project/unifi-fabric-mcp-server/",
+        "codeRepository": "https://github.com/swkstudios/unifi-fabric-mcp-server",
+        "description": "Open-source Model Context Protocol (MCP) server exposing 800+ tools through Ubiquiti's cloud Fabric API (api.ui.com).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "SWK Studios LLC",
+          "url": "https://swkstudios.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can I ask my assistant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask which devices are offline, check the health of a site, or review recent camera events. What your assistant can do depends on the permissions you grant."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I give it read-only access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Writes are enabled by default. Set UNIFI_WRITE_POLICY=deny for read-only access, or use dry-run to preview changes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything on my console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The MCP server connects through Ubiquiti’s cloud Fabric API. You don’t need a console agent or an open inbound port."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I connect my AI assistant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose your assistant in Setup and follow its instructions. Select a command or configuration block, then copy it using your device’s Copy command."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I manage multiple sites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A Fabric API key covers the sites you select. To manage multiple organizations, supply their labeled keys in UNIFI_API_KEYS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does UniFi Protect support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can check cameras, view recent events, and request snapshots. With write access, you can also change settings such as detection zones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use only official Ubiquiti APIs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Set UNIFI_EXCLUDE=unofficial,source:relay to exclude internal routes and relay tools."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is UniFi Access supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UniFi Access tools aren’t available in this release."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+<link rel="stylesheet" href="site-ca83c181873801a9.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" tabindex="-1">
+<div id="overview"><div class="wrap hero"><div class="intro">
+    <div class="hero-name">UniFi Fabric MCP</div>
+    <h1 id="headline">Talk to your<br><em>UniFi network.</em></h1>
+    <p>Give your preferred AI assistant access to 800+ UniFi tools. Check site health, monitor cameras, and manage devices.</p>
+    <div class="actions"><a class="btn primary" href="#deploy">Get started <svg class="i arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn secondary" href="#demo"><svg class="i play" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5v15L19 12Z"/></svg>Demo</a><a class="btn secondary hero-github" href="https://github.com/swkstudios/unifi-fabric-mcp-server"><img src="assets/brand/github.svg" alt="" width="18" height="18">GitHub</a></div>
+    <div class="quick"><code tabindex="0" title="Select the command, then copy" id="hero-cmd">uvx --from unifi-fabric-mcp-server unifi-fabric-mcp</code></div>
+   </div>
+   <div class="visual">
+    <div class="planet">
+     <div class="starlight" aria-hidden="true"></div>
+     <picture class="atmosphere" aria-hidden="true">
+      <source media="(dynamic-range: high)" srcset="assets/images/air-hdr-384-v4.png">
+      <img alt="" class="earth" width="384" height="384" src="assets/images/air-sdr-384-v4.png" decoding="async">
+     </picture>
+     <picture class="globe-source">
+      <source type="image/avif" media="(dynamic-range: high)" srcset="assets/images/velvet-hdr-1382-v4.avif 1382w, assets/images/velvet-hdr-2048-v4.avif 2048w, assets/images/velvet-hdr-2944-v4.avif 2944w, assets/images/velvet-hdr-3932-v4.avif 3932w, assets/images/velvet-hdr-5242-v4.avif 5242w" sizes="(min-width: 1100px) and (min-aspect-ratio: 4/3) and (min-height: 620px) min(64vw, 120.32svh), (min-width: 560px) and (max-height: 520px) min(57.6vw, max(369px, 108.8svh)), (max-width: 740px) min(114vw, max(384px, 62.72svh), 682px), (min-width: 741px) and (max-width: 940px) and (max-aspect-ratio:4/5) min(114vw, 48.64rem), (max-width: 1110px) 64vw, clamp(696px, 101svh, 61.44vw)">
+      <source type="image/png" media="(dynamic-range: high)" srcset="assets/images/velvet-hdr-1382-v4.png 1382w, assets/images/velvet-hdr-2048-v4.png 2048w, assets/images/velvet-hdr-2944-v4.png 2944w" sizes="(min-width: 1100px) and (min-aspect-ratio: 4/3) and (min-height: 620px) min(64vw, 120.32svh), (min-width: 560px) and (max-height: 520px) min(57.6vw, max(369px, 108.8svh)), (max-width: 740px) min(114vw, max(384px, 62.72svh), 682px), (min-width: 741px) and (max-width: 940px) and (max-aspect-ratio:4/5) min(114vw, 48.64rem), (max-width: 1110px) 64vw, clamp(696px, 101svh, 61.44vw)">
+      <source type="image/avif" srcset="assets/images/velvet-sdr-1382-v4.avif 1382w, assets/images/velvet-sdr-2048-v4.avif 2048w, assets/images/velvet-sdr-2944-v4.avif 2944w, assets/images/velvet-sdr-3932-v4.avif 3932w, assets/images/velvet-sdr-5242-v4.avif 5242w" sizes="(min-width: 1100px) and (min-aspect-ratio: 4/3) and (min-height: 620px) min(64vw, 120.32svh), (min-width: 560px) and (max-height: 520px) min(57.6vw, max(369px, 108.8svh)), (max-width: 740px) min(114vw, max(384px, 62.72svh), 682px), (min-width: 741px) and (max-width: 940px) and (max-aspect-ratio:4/5) min(114vw, 48.64rem), (max-width: 1110px) 64vw, clamp(696px, 101svh, 61.44vw)">
+      <img class="earth" src="assets/images/velvet-sdr-1382-v4.png" srcset="assets/images/velvet-sdr-1382-v4.png 1382w, assets/images/velvet-sdr-2048-v4.png 2048w, assets/images/velvet-sdr-2944-v4.png 2944w" sizes="(min-width: 1100px) and (min-aspect-ratio: 4/3) and (min-height: 620px) min(64vw, 120.32svh), (min-width: 560px) and (max-height: 520px) min(57.6vw, max(369px, 108.8svh)), (max-width: 740px) min(114vw, max(384px, 62.72svh), 682px), (min-width: 741px) and (max-width: 940px) and (max-aspect-ratio:4/5) min(114vw, 48.64rem), (max-width: 1110px) 64vw, clamp(696px, 101svh, 61.44vw)" width="1382" height="1382" alt="" fetchpriority="high">
+     </picture>
+     <svg class="pulses" viewBox="0 0 1200 1200" fill="none" aria-hidden="true">
+      <path pathLength="100" d="M333.75 372.08C372.91 341.61 422.49 314.58 476.03 292.46C529.69 270.45 588.03 254.28 644.49 246.12C700.99 237.84 755.25 237.58 801.96 244.28C848.55 251.14 888.59 263.80 917.55 282.36"/>
+      <path pathLength="100" d="M333.75 372.08C383.49 372.98 450.35 383.12 524.18 400.77C598.01 418.45 679.19 444.46 753.58 474.71C828.13 504.89 894.96 538.86 944.80 570.72C994.64 602.62 1029.17 632.43 1044.73 656.55"/>
+      <path pathLength="100" d="M333.75 372.08C365.33 396.32 409.86 431.24 453.43 474.69C497.27 518.14 539.79 570.71 572.25 628.38C605.03 685.86 627.87 748.64 641.95 807.25C656.15 865.61 662.31 919.84 665.84 957.30"/>
+     </svg>
+    </div>
+   </div>
+</div></div>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" aria-label="UniFi Fabric MCP, back to top" href="#overview"><img src="assets/brand/favicon.svg" width="26" height="26" alt=""><span>UniFi Fabric MCP</span></a>
+<nav id="sections" aria-label="Main"><a href="#demo">Demo</a>
+<a href="#tools">Coverage</a>
+<a href="#deploy">Setup</a>
+<a href="#faq">FAQ</a>
+<a class="nav-extra" aria-label="GitHub" href="https://github.com/swkstudios/unifi-fabric-mcp-server"><img src="assets/brand/github.svg" alt="" width="17" height="17"><span>GitHub</span></a>
+</nav></div></header>
+<section id="demo" class="video-section" aria-label="UniFi Fabric MCP demo">
+<div class="video-inner">
+   <div class="video-frame">
+    <video controls playsinline loading="lazy" preload="metadata" width="2560" height="1440" aria-label="UniFi Fabric MCP demo, silent screen recording" poster="assets/media/poster-f939c3ff78ff.webp">
+     <source src="assets/media/demo-1e31612dfb5d.mp4" type="video/mp4">
+     <a href="assets/media/demo-1e31612dfb5d.mp4">Watch the demo</a>
+    </video>
+   </div>
+   <noscript><a class="direct-demo" href="assets/media/demo-1e31612dfb5d.mp4">Open video · 1440p ↗</a></noscript>
+  </div>
+
+</section>
+<section id="tools" class="features-section" aria-label="Tool coverage">
+<span id="reach" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap coverage">
+   <h2 id="tools-title"><span>838 tools</span> for UniFi</h2>
+   <div class="tools-inner">
+    <ul class="feature-cards" aria-label="Server features">
+     <li>
+      <a class="feature-card" href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/MSP.md">
+       <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="11" y="3" width="10" height="8" rx="2"/><rect x="2" y="21" width="10" height="8" rx="2"/><rect x="20" y="21" width="10" height="8" rx="2"/><path d="M16 11v5m-9 5v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4"/></svg>
+       <span class="feature-name">Multi-site &amp; MSP ready</span>
+       <span class="feature-info">Manage multiple organizations and sites.</span>
+       <svg class="feature-out" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+     </li>
+     <li>
+      <a class="feature-card" href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/TOOL-USAGE.md#discovery-mode">
+       <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="13.5" r="10"/><path d="m21 21 7.5 7.5M9.5 14l3 3 5.5-6"/></svg>
+       <span class="feature-name">Tool discovery</span>
+       <span class="feature-info">Five tools provide full catalog access on demand.</span>
+       <svg class="feature-out" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+     </li>
+     <li>
+      <a class="feature-card" href="https://github.com/swkstudios/unifi-fabric-mcp-server#how-it-works">
+       <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 24H8a6.5 6.5 0 0 1-.8-13A9 9 0 0 1 24.7 13a5.5 5.5 0 1 1 0 11H21"/><path d="m12 19 4-4 4 4m-4-4v13"/></svg>
+       <span class="feature-name">Remote access</span>
+       <span class="feature-info">Use UniFi’s Fabric API without opening inbound ports.</span>
+       <svg class="feature-out" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+     </li>
+     <li>
+      <a class="feature-card" href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/CONFIGURATION.md#read-only-mode">
+       <svg class="feature-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 2.75 27 7v8c0 6.5-4.9 11.6-11 14.25C9.9 26.6 5 21.5 5 15V7z"/><path d="m11.5 15.4 3.1 3.2 6.1-6.6"/></svg>
+       <span class="feature-name">Read-only mode</span>
+       <span class="feature-info">Allow status checks while blocking changes.</span>
+       <svg class="feature-out" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+     </li>
+    </ul>
+    <div class="api-breakdown">
+     <table class="product-table" aria-label="Tools by UniFi API">
+      <thead><tr><th scope="col">API</th><th scope="col">Read</th><th scope="col">Write</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+       <tr>
+        <th scope="row"><span>Network</span><svg viewBox="0 0 526 8" preserveAspectRatio="none" aria-hidden="true"><rect width="231" height="8" class="series-a"/><rect x="231" width="295" height="8" class="series-b"/></svg></th>
+        <td>231</td><td>295</td><td>526</td>
+       </tr>
+       <tr>
+        <th scope="row"><span>Protect</span><svg viewBox="0 0 526 8" preserveAspectRatio="none" aria-hidden="true"><rect width="90" height="8" class="series-a"/><rect x="90" width="148" height="8" class="series-b"/></svg></th>
+        <td>90</td><td>148</td><td>238</td>
+       </tr>
+       <tr>
+        <th scope="row"><span>InnerSpace</span><svg viewBox="0 0 526 8" preserveAspectRatio="none" aria-hidden="true"><rect width="14" height="8" class="series-a"/><rect x="14" width="18" height="8" class="series-b"/></svg></th>
+        <td>14</td><td>18</td><td>32</td>
+       </tr>
+       <tr>
+        <th scope="row"><span>Site Manager</span><svg viewBox="0 0 526 8" preserveAspectRatio="none" aria-hidden="true"><rect width="15" height="8" class="series-a"/><rect x="15" width="1" height="8" class="series-b"/></svg></th>
+        <td>15</td><td>1</td><td>16</td>
+       </tr>
+       <tr>
+        <th scope="row"><span>Carrier Fabric</span><svg viewBox="0 0 526 8" preserveAspectRatio="none" aria-hidden="true"><rect width="4" height="8" class="series-a"/><rect x="4" width="7" height="8" class="series-b"/></svg></th>
+        <td>4</td><td>7</td><td>11</td>
+       </tr>
+       <tr>
+        <th scope="row"><span>Mobility</span><svg viewBox="0 0 526 8" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="8" class="series-a"/><rect x="5" width="3" height="8" class="series-b"/></svg></th>
+        <td>5</td><td>3</td><td>8</td>
+       </tr>
+      </tbody>
+     </table>
+     <a class="catalog-link" href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/TOOLS.md">View full tool catalog
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+     </a>
+    </div>
+   </div>
+  </div>
+
+</section>
+<section id="deploy" class="section setup-section" aria-label="Connect your assistant">
+<div class="wrap connect">
+   <h2 id="setup-title">Connect your assistant</h2>
+   <div class="connection">
+    <div class="instructions">
+    <div class="key-info">
+     <h3>Create a Fabric API key</h3>
+     <p>Select your fabric in <a href="https://unifi.ui.com">Site Manager</a>. Under <a href="https://unifi.ui.com/settings/api-keys">API Keys</a>, grant Site Manager and Network access. Add Protect for cameras. Choose your sites and save the key.</p>
+    </div>
+    <div class="policy" id="control">
+     <h3>Choose access</h3>
+     <p><strong>Writes are on by default.</strong> Set <code>UNIFI_WRITE_POLICY</code> to <code>deny</code> for read-only access or <code>dry-run</code> to preview changes.</p>
+    </div>
+    </div>
+    <div class="console">
+<div class="terminal-shell"><div class="terminal-tabs" role="radiogroup" aria-label="Choose your AI assistant">
+<label class="t-tab"><input type="radio" name="assistant" id="tab-assistant-claude" aria-controls="panel-assistant-claude" checked><img alt="" width="16" height="16" src="assets/brand/claude.svg">Claude Code</label>
+<label class="t-tab"><input type="radio" name="assistant" id="tab-assistant-codex" aria-controls="panel-assistant-codex"><img alt="" width="16" height="16" src="assets/brand/codex.svg">Codex</label>
+<label class="t-tab"><input type="radio" name="assistant" id="tab-assistant-cursor" aria-controls="panel-assistant-cursor"><img alt="" width="16" height="16" src="assets/brand/cursor.svg">Cursor</label>
+<label class="t-tab"><input type="radio" name="assistant" id="tab-assistant-desktop" aria-controls="panel-assistant-desktop"><img alt="" width="16" height="16" src="assets/brand/claude.svg">Claude Desktop</label>
+<label class="t-tab"><input type="radio" name="assistant" id="tab-assistant-gemini" aria-controls="panel-assistant-gemini"><img alt="" width="16" height="16" src="assets/brand/gemini.svg">Gemini CLI</label>
+<label class="t-tab"><input type="radio" name="assistant" id="tab-assistant-chatgpt" aria-controls="panel-assistant-chatgpt"><img alt="" width="16" height="16" src="assets/brand/openai.svg">ChatGPT</label>
+</div><div class="terminal-body"><section class="t-panel" id="panel-assistant-claude" tabindex="0" aria-label="Claude Code">       <div class="panel-body">
+        <p class="panel-lead">Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, then run these in <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/CLIENT-SETUP.md">Claude Code</a>.</p>
+        <div class="cmd-list">
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">1. Add marketplace</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-claude-mkt">/plugin marketplace add swkstudios/unifi-fabric-mcp-server</code></pre>
+         </div>
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">2. Install plugin</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-claude-install">/plugin install unifi-fabric@unifi-fabric</code></pre>
+         </div>
+        </div>
+        <details class="alt-inline">
+         <summary><span>Manual setup for macOS or Linux</span><span aria-hidden="true" class="faq-icon"></span></summary>
+         <div class="alt-inline-body">
+          <div class="cmd-list">
+           <div class="cmd-block">
+            <div class="cmd-bar">
+             <span class="cmd-meta"><span class="cmd-step">1. Capture key (no echo)</span><span class="cmd-target">bash / zsh</span></span>
+             
+            </div>
+            <pre><code tabindex="0" id="code-claude-key">printf 'UniFi API key: '; read <span class="flag">-rs</span> UNIFI_API_KEY; echo; export UNIFI_API_KEY</code></pre>
+           </div>
+           <div class="cmd-block">
+            <div class="cmd-bar">
+             <span class="cmd-meta"><span class="cmd-step">2. Register server</span><span class="cmd-target">bash / zsh</span></span>
+             
+            </div>
+            <pre><code tabindex="0" id="code-claude-add">claude mcp add unifi-fabric <span class="flag">-e</span> 'UNIFI_API_KEY=${UNIFI_API_KEY}' -- uvx <span class="flag">--from</span> unifi-fabric-mcp-server unifi-fabric-mcp</code></pre>
+           </div>
+          </div>
+          <p class="alt-hint">Keep <code class="mono-inline">UNIFI_API_KEY</code> exported wherever Claude Code starts. Add <code class="mono-inline">-e UNIFI_WRITE_POLICY=deny</code> for read-only.</p>
+         </div>
+        </details>
+       </div>
+       <p class="t-note">Enter your key when prompted, then choose a write policy and tool mode.</p>
+</section>
+<section class="t-panel" id="panel-assistant-codex" tabindex="0" aria-label="Codex">       <div class="panel-body">
+        <p class="panel-lead">Pass your API key through the environment. Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> first. Codex CLI, the IDE extension and ChatGPT desktop share this configuration.</p>
+        <div class="cmd-list">
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">1. Append config</span><span class="cmd-target">~/.codex/config.toml</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-codex-toml">[mcp_servers.unifi-fabric]
+command = "uvx"
+args = ["--from", "unifi-fabric-mcp-server", "unifi-fabric-mcp"]
+env_vars = ["UNIFI_API_KEY", "UNIFI_WRITE_POLICY"]</code></pre>
+         </div>
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">2. Capture key (no echo)</span><span class="cmd-target">bash / zsh</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-codex-key">printf 'UniFi API key: '; read <span class="flag">-rs</span> UNIFI_API_KEY; echo; export UNIFI_API_KEY</code></pre>
+         </div>
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">3. Optional: read-only</span><span class="cmd-target">bash / zsh</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-codex-ro">export UNIFI_WRITE_POLICY=deny</code></pre>
+         </div>
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">4. Start Codex</span><span class="cmd-target">Same shell</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-codex-run">codex</code></pre>
+         </div>
+        </div>
+       </div>
+       <p class="t-note">Check with <code class="mono-inline">codex mcp list</code>. On Windows or for apps launched from the Dock/Finder, use the key-file setup in the <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/CLIENT-SETUP.md#use-with-openai-codex">Codex guide</a>.</p>
+</section>
+<section class="t-panel" id="panel-assistant-cursor" tabindex="0" aria-label="Cursor">       <div class="panel-body">
+        <p class="panel-lead">Requires <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Install directly or edit <code class="mono-inline">~/.cursor/mcp.json</code>.</p>
+        <div class="panel-actions">
+         <a class="inline-cta" href="https://cursor.com/install-mcp?name=unifi-fabric&amp;config=eyJjb21tYW5kIjoidXZ4IC0tZnJvbSB1bmlmaS1mYWJyaWMtbWNwLXNlcnZlciB1bmlmaS1mYWJyaWMtbWNwIiwiZW52Ijp7IlVOSUZJX0FQSV9LRVkiOiJ5b3VyLWFwaS1rZXktaGVyZSJ9fQ==">Install directly in Cursor</a>
+        </div>
+        <div class="cmd-list">
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">Existing file: add inside mcpServers</span><span class="cmd-target">~/.cursor/mcp.json</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-cursor-entry">"unifi-fabric": {
+  "command": "uvx",
+  "args": ["--from", "unifi-fabric-mcp-server", "unifi-fabric-mcp"],
+  "env": {
+    "UNIFI_API_KEY": "your-api-key-here"
+  }
+}</code></pre>
+         </div>
+         <details class="alt-inline">
+          <summary><span>Creating a new ~/.cursor/mcp.json? Copy full file</span><span aria-hidden="true" class="faq-icon"></span></summary>
+          <div class="alt-inline-body">
+           <div class="cmd-block">
+            <div class="cmd-bar">
+             <span class="cmd-meta"><span class="cmd-step">New file only</span><span class="cmd-target">~/.cursor/mcp.json</span></span>
+             
+            </div>
+            <pre><code tabindex="0" id="code-cursor-json">{
+  "mcpServers": {
+    "unifi-fabric": {
+      "command": "uvx",
+      "args": ["--from", "unifi-fabric-mcp-server", "unifi-fabric-mcp"],
+      "env": {
+        "UNIFI_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}</code></pre>
+           </div>
+          </div>
+         </details>
+        </div>
+       </div>
+       <p class="t-note">Replace <code class="mono-inline">your-api-key-here</code> (stored in plain text, so keep this file private). Add <code class="mono-inline">"UNIFI_WRITE_POLICY": "deny"</code> to <code class="mono-inline">env</code> for read-only.</p>
+</section>
+<section class="t-panel" id="panel-assistant-desktop" tabindex="0" aria-label="Claude Desktop">       <div class="panel-body">
+        <p class="panel-lead"><strong>Extension (recommended):</strong> Use the extension on macOS or Windows. It stores your key securely and runs without uv.</p>
+        <div class="panel-actions">
+         <a class="inline-cta" href="https://github.com/swkstudios/unifi-fabric-mcp-server/releases/latest">Download latest .mcpb from Releases</a>
+        </div>
+        <p class="alt-hint">Open <strong>Assets</strong> on the latest release page and choose the <code class="mono-inline">.mcpb</code> file.</p>
+        <details class="alt-inline">
+         <summary><span>Or edit claude_desktop_config.json manually</span><span aria-hidden="true" class="faq-icon"></span></summary>
+         <div class="alt-inline-body">
+          <p class="alt-hint">Requires <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. Open <strong>Settings &gt; Developer &gt; Edit Config</strong>, paste, then quit Claude Desktop completely and reopen.</p>
+          <div class="cmd-list">
+           <div class="cmd-block">
+            <div class="cmd-bar">
+             <span class="cmd-meta"><span class="cmd-step">Existing file: add inside mcpServers</span><span class="cmd-target">claude_desktop_config.json</span></span>
+             
+            </div>
+            <pre><code tabindex="0" id="code-desktop-entry">"unifi-fabric": {
+  "command": "/absolute/path/to/uvx",
+  "args": ["--from", "unifi-fabric-mcp-server", "unifi-fabric-mcp"],
+  "env": {
+    "UNIFI_API_KEY": "your-api-key-here"
+  }
+}</code></pre>
+           </div>
+           <div class="cmd-block">
+            <div class="cmd-bar">
+             <span class="cmd-meta"><span class="cmd-step">New file only</span><span class="cmd-target">claude_desktop_config.json</span></span>
+             
+            </div>
+            <pre><code tabindex="0" id="code-desktop-json">{
+  "mcpServers": {
+    "unifi-fabric": {
+      "command": "/absolute/path/to/uvx",
+      "args": ["--from", "unifi-fabric-mcp-server", "unifi-fabric-mcp"],
+      "env": {
+        "UNIFI_API_KEY": "your-api-key-here"
+      }
+    }
+  }
+}</code></pre>
+           </div>
+          </div>
+          <p class="alt-hint">Replace <code class="mono-inline">/absolute/path/to/uvx</code> with <code class="mono-inline">which uvx</code> (macOS) or <code class="mono-inline">where uvx</code> (Windows), and replace <code class="mono-inline">your-api-key-here</code> (plain text). Add <code class="mono-inline">"UNIFI_WRITE_POLICY": "deny"</code> for read-only.</p>
+         </div>
+        </details>
+       </div>
+       <p class="t-note">macOS: <code class="mono-inline">~/Library/Application Support/Claude/claude_desktop_config.json</code><br>Windows: <code class="mono-inline">%APPDATA%\Claude\claude_desktop_config.json</code></p>
+</section>
+<section class="t-panel" id="panel-assistant-gemini" tabindex="0" aria-label="Gemini CLI">       <div class="panel-body">
+        <p class="panel-lead">Available for Enterprise and API-key users (Antigravity replaced consumer Gemini CLI). Requires <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.</p>
+        <div class="cmd-list">
+         <div class="cmd-block">
+          <div class="cmd-bar">
+           <span class="cmd-meta"><span class="cmd-step">Install extension</span><span class="cmd-target">Terminal</span></span>
+           
+          </div>
+          <pre><code tabindex="0" id="code-gemini-install">gemini extensions install https://github.com/swkstudios/unifi-fabric-mcp-server</code></pre>
+         </div>
+        </div>
+       </div>
+       <p class="t-note">Prompts for your API key (system keychain) and Write policy (<code class="mono-inline">allow</code>, <code class="mono-inline">dry-run</code>, or <code class="mono-inline">deny</code>; do not leave it blank). Checked against the extension reference, not live-tested in Gemini CLI; <code class="mono-inline">agy plugin import</code> also reads it.</p>
+</section>
+<section class="t-panel" id="panel-assistant-chatgpt" tabindex="0" aria-label="ChatGPT">       <div class="panel-body">
+        <p class="panel-lead">ChatGPT on the web cannot start a local stdio server or send an API key. It connects to a self-hosted remote server over HTTPS with OAuth 2.1.</p>
+        <ol class="guide-steps">
+         <li>Run this server with <code class="mono-inline">MCP_AUTH_MODE=oauth</code> behind your identity provider.</li>
+         <li>Expose its <code class="mono-inline">/mcp</code> endpoint over HTTPS via a TLS proxy or <a href="https://developers.openai.com/api/docs/guides/secure-mcp-tunnels">OpenAI’s Secure MCP Tunnel</a>.</li>
+         <li>In ChatGPT, open <strong>Plugins &gt; + &gt; Add custom MCP server</strong>, enter your <code class="mono-inline">/mcp</code> URL, and choose <strong>OAuth</strong>.</li>
+        </ol>
+        <div class="panel-actions">
+         <a class="inline-cta" href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/CHATGPT.md">Read self-hosted ChatGPT guide</a>
+        </div>
+       </div>
+       <p class="t-note">Never expose a write-capable server without authentication. There is no ChatGPT directory listing, and this flow has not been tested end to end with ChatGPT. ChatGPT Desktop shares <code class="mono-inline">~/.codex/config.toml</code> (see Codex).</p>
+</section>
+</div></div>
+</div>
+    <div class="ask">
+     <p>After setup, ask <q id="ask-prompt" tabindex="0">Which devices are at each of my UniFi sites?</q></p>
+
+    </div>
+    <details class="setup-more">
+     <summary>More install options and guides<span class="faq-icon" aria-hidden="true"></span></summary>
+     <div class="alt-runtimes">
+     <details class="alt-card">
+      <summary><span>uvx <small>Direct stdio server</small></span><span aria-hidden="true" class="faq-icon"></span></summary>
+      <div class="alt-card-body">
+       <p class="alt-hint">Requires <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> (or Python 3.12+). A healthy stdio server prints nothing until a client connects.</p>
+       <div class="cmd-list">
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">1. Capture key (no echo)</span><span class="cmd-target">bash / zsh</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-uvx-key">printf 'UniFi API key: '; read <span class="flag">-rs</span> UNIFI_API_KEY; echo; export UNIFI_API_KEY</code></pre>
+        </div>
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">Optional: read-only</span><span class="cmd-target">bash / zsh</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-uvx-ro">export UNIFI_WRITE_POLICY=deny</code></pre>
+        </div>
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">2. Start stdio server</span><span class="cmd-target">Same shell</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-uvx-run">uvx <span class="flag">--from</span> unifi-fabric-mcp-server unifi-fabric-mcp</code></pre>
+        </div>
+       </div>
+       <p class="alt-hint">Or install once with <code class="mono-inline">pipx install unifi-fabric-mcp-server</code> or <code class="mono-inline">uv tool install unifi-fabric-mcp-server</code>.</p>
+      </div>
+     </details>
+
+     <details class="alt-card">
+      <summary><span>Docker <small>Self-hosted HTTP server</small></span><span aria-hidden="true" class="faq-icon"></span></summary>
+      <div class="alt-card-body">
+       <p class="alt-hint">Cosign-signed GHCR image (<code class="mono-inline">linux/amd64</code> + <code class="mono-inline">linux/arm64</code>) serving Streamable HTTP on <code class="mono-inline">http://127.0.0.1:3000/mcp</code>.</p>
+       <div class="cmd-list">
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">1. Generate bearer token</span><span class="cmd-target">bash / zsh</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-docker-token">export MCP_BEARER_TOKEN="$(openssl rand <span class="flag">-hex</span> 32)"</code></pre>
+        </div>
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">2. Capture UniFi key</span><span class="cmd-target">bash / zsh</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-docker-key">printf 'UniFi API key: '; read <span class="flag">-rs</span> UNIFI_API_KEY; echo; export UNIFI_API_KEY</code></pre>
+        </div>
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">3. Run container</span><span class="cmd-target">Same shell</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-docker-run">docker run <span class="flag">-e</span> UNIFI_API_KEY <span class="flag">-e</span> MCP_AUTH_MODE=bearer <span class="flag">-e</span> MCP_BEARER_TOKEN <span class="flag">-p</span> 127.0.0.1:3000:3000 ghcr.io/swkstudios/unifi-fabric-mcp-server:latest</code></pre>
+        </div>
+       </div>
+       <p class="alt-hint">Add <code class="mono-inline">-e UNIFI_WRITE_POLICY=deny</code> for read-only. See the <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/DOCKER.md">Docker guide</a> for TLS, digest pinning, and client HTTP config.</p>
+      </div>
+     </details>
+
+     <details class="alt-card">
+      <summary><span>Homebrew <small>Local install on macOS or Linux</small></span><span aria-hidden="true" class="faq-icon"></span></summary>
+      <div class="alt-card-body">
+       <p class="alt-hint">Builds from release source with pinned Python dependencies. Pass the printed path as <code class="mono-inline">command</code> in GUI clients.</p>
+       <div class="cmd-list">
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">1. Install formula</span><span class="cmd-target">bash / zsh</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-brew-install">brew install swkstudios/tap/unifi-fabric-mcp-server</code></pre>
+        </div>
+        <div class="cmd-block">
+         <div class="cmd-bar">
+          <span class="cmd-meta"><span class="cmd-step">2. Print binary path</span><span class="cmd-target">bash / zsh</span></span>
+
+         </div>
+         <pre><code tabindex="0" id="code-brew-path">echo "$(brew --prefix)/bin/unifi-fabric-mcp"</code></pre>
+        </div>
+       </div>
+      </div>
+     </details>
+    </div>
+
+    <nav aria-label="Distribution channels" class="deploy-links">
+     <a href="https://pypi.org/project/unifi-fabric-mcp-server/">PyPI</a>
+     <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/pkgs/container/unifi-fabric-mcp-server">GHCR</a>
+     <a href="https://registry.modelcontextprotocol.io/?q=io.github.swkstudios%2Funifi-fabric-mcp-server">MCP Registry</a>
+     <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/CLIENT-SETUP.md">Client Setup Guide</a>
+     <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/DOCKER.md">Docker Guide</a>
+     <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/docs/CHATGPT.md">ChatGPT Guide</a>
+    </nav>
+    </details>
+   </div>
+  </div>
+
+</section>
+<section id="faq" class="faq-section" aria-label="FAQ">
+<div class="section wrap split">
+  <div><h2 id="faq-title">FAQ</h2></div>
+  <div class="faq-list">
+   <details class="faq-item">
+    <summary><span>What can I ask my assistant?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">Ask which devices are offline, check the health of a site, or review recent camera events. What your assistant can do depends on the permissions you grant.</p>
+   </details>
+   <details class="faq-item">
+    <summary><span>Can I give it read-only access?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">Yes. Writes are enabled by default. Set <code>UNIFI_WRITE_POLICY=deny</code> for read-only access, or use <code>dry-run</code> to preview changes.</p>
+   </details>
+   <details class="faq-item">
+    <summary><span>Do I need to install anything on my console?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">No. The MCP server connects through Ubiquiti’s cloud Fabric API. You don’t need a console agent or an open inbound port.</p>
+   </details>
+   <details class="faq-more">
+    <summary><span class="more-label">Read more</span><span class="less-label">Show less</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+   <details class="faq-item">
+    <summary><span>How do I connect my AI assistant?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">Choose your assistant in <a href="#deploy">Setup</a> and follow its instructions. Select a command or configuration block, then copy it using your device’s Copy command.</p>
+   </details>
+   <details class="faq-item">
+    <summary><span>Can I manage multiple sites?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">Yes. A Fabric API key covers the sites you select. To manage multiple organizations, supply their labeled keys in <code>UNIFI_API_KEYS</code>.</p>
+   </details>
+   <details class="faq-item">
+    <summary><span>What does UniFi Protect support?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">You can check cameras, view recent events, and request snapshots. With write access, you can also change settings such as detection zones.</p>
+   </details>
+   <details class="faq-item">
+    <summary><span>Can I use only official Ubiquiti APIs?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">Yes. Set <code>UNIFI_EXCLUDE=unofficial,source:relay</code> to exclude internal routes and relay tools.</p>
+   </details>
+   <details class="faq-item">
+    <summary><span>Is UniFi Access supported?</span><span aria-hidden="true" class="faq-icon"></span></summary>
+    <p class="faq-answer">UniFi Access tools aren’t available in this release.</p>
+   </details>
+   </details>
+  </div>
+</div>
+
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap foot">
+  <a class="studio" href="https://swkstudios.com/"><img alt="SWK Studios" width="71" height="27" src="assets/brand/swk-logo-light.svg"><span>© 2026 SWK Studios LLC</span></a>
+  <nav aria-label="Footer">
+   <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/LICENSE">Open source</a>
+   <a href="https://github.com/swkstudios/unifi-fabric-mcp-server/blob/main/PRIVACY.md">Privacy</a>
+   <a href="#overview" aria-label="Back to top" title="Back to top"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </nav>
+ </div>
+</footer>
+
+</body></html>

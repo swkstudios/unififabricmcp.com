@@ -1,0 +1,21 @@
+{
+  "name": "UniFi Fabric MCP Server",
+  "short_name": "UniFi Fabric MCP",
+  "description": "Open-source MCP server connecting AI assistants to UniFi fleets through Ubiquiti's cloud Fabric API.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
