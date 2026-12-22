@@ -38,7 +38,7 @@ code,pre{font-family:var(--mono);overflow-wrap:anywhere}
 .skip:focus{position:fixed;z-index:20;padding:16px;background:var(--action);top:6px;left:6px}
 .wrap{width:var(--span);margin-inline:auto}
 
-/* The nav enters with the second section and sticks after it reaches the viewport. */
+/* Sticky fallback for engines without scroll timelines. */
 .site-header{position:sticky;top:0;z-index:12;height:var(--header-height);background:var(--bg);box-shadow:inset 0 -1px #d7eaff1c}
 .header-inner,#sections,.brand{display:flex;align-items:center}
 .header-inner{height:100%;justify-content:space-between}
@@ -482,10 +482,47 @@ h1,.feature-name,.t-tab{overflow-wrap:anywhere}
  .header-inner{gap:0}
  #sections{gap:.3rem}
 }
+/* Reveal the header above the hero without making it part of the scrollable height.
+   The focus override also exposes the menu to keyboard navigation at scroll zero. */
+@supports (animation-timeline:scroll()) {
+ #overview + .site-header{
+  position:fixed;inset:0 0 auto;
+  animation:show-nav auto linear both;
+  animation-timeline:scroll(root block);
+  animation-range:48px 96px;
+ }
+ #overview + .site-header:has(:focus-visible){transform:none!important}
+ @keyframes show-nav{from{transform:translateY(-102%)}to{transform:translateY(0)}}
+ .hero-name{
+  animation:hide-name auto linear both;
+  animation-timeline:scroll(root block);
+  animation-range:24px 48px;
+ }
+ @keyframes hide-name{from{opacity:1}to{opacity:0}}
+ @media(prefers-reduced-motion:reduce){
+  #overview + .site-header{animation-range:48px 49px}
+  .hero-name{animation-range:47px 48px}
+ }
+}
 @supports (animation-timeline:view()) and (timeline-scope:--active) {
- main>section{view-timeline-inset:36% 63.9%}
+ main>section{view-timeline-inset:calc(var(--header-height) + 6px) calc(100% - var(--header-height) - 7px)}
  #sections a[href^="#"]:after{animation:current-section auto linear}
  @keyframes current-section {from,to{transform:scaleX(1)}}
+ /* Short final sections may never reach the scroll marker. */
+ #sections{
+  animation:at-end auto steps(1,end) both;
+  animation-timeline:scroll(root block);
+  animation-range:calc(100% - 2px) calc(100% - 1px);
+ }
+ @keyframes at-end{
+  from{--last-mark:0;--other-mark:1}
+  to{--last-mark:1;--other-mark:0}
+ }
+ #sections a[href^="#"]::after{opacity:var(--other-mark,1)}
+ #sections a:nth-last-child(1 of [href^="#"])::before{
+  content:"";position:absolute;inset:auto 0 0;height:2px;
+  background:var(--accent);opacity:var(--last-mark,0)
+ }
 }
 @supports (animation-timeline:view()) and (timeline-scope:--section-demo){#demo{view-timeline-name:--section-demo}#sections a[href="#demo"]:after{animation-timeline:--section-demo}}
 @supports (animation-timeline:view()) and (timeline-scope:--section-tools){#tools{view-timeline-name:--section-tools}#sections a[href="#tools"]:after{animation-timeline:--section-tools}}
@@ -576,3 +613,4 @@ main{timeline-scope:--section-demo,--section-tools,--section-deploy,--section-fa
 @media(min-aspect-ratio:5/2){.starlight::before{background:center/115svh auto url(stars.svg)}}
 #overview .globe-source .earth{clip-path:circle(32.98%)}
 #overview .atmosphere .earth{mask-image:radial-gradient(circle closest-side,transparent 64.6%,black 65%)}
+.demo-player{display:block;width:100%;height:100%;border:0;background:black}
